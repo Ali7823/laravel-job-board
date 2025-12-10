@@ -5,28 +5,65 @@ namespace App\Http\Controllers;
 use App\Models\Comment;
 use Illuminate\Http\Request;
 
-class CommentController extends Controller{
+class CommentController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $comments=Comment::paginate(10);
+        return view ("Comment.index",["Comment"=>$comments,"pageTitle"=>"Comments"]);
 
-    function index(){
-        //Eloqunte ORM->Get all data
-        $data = Comment::all();
-        //pass the data to the view
-        return view('comment.index',['Comments' => $data,"pageTitle" => "Blog"]);
     }
-        
-    
 
-    
-  
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('comment.create',["pageTitle"=>"Create New Comments"]);
+    }
 
-    function create(){
-    // Comment::create([
-            
-            //"author"=>"ali",
-           // 'content'=>"this is another test conrent",
-            //"post_id"=>4,
-       // ]);
-      Comment::factory(5)->create();
-        return redirect("/comments");
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+       $comment = Comment::find(($id));
+       return view('comment.show',['comment'=>$comment,'pageTitle'=>'view comment']);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+         $comment = Comment::find(($id));
+       return view('comment.edit',['comment'=>$comment,'pageTitle'=>'Edit comment']);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //@TODO this will be comleted in the forms section
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //@TODO this will be comleted in the forms section
     }
 }

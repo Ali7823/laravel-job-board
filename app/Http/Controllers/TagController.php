@@ -6,29 +6,69 @@ use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
-class TagController extends Controller{
-
-    function index(){
-        //Eloqunte ORM->Get all data
-        $data = Tag::all();
+class TagController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+          //Eloqunte ORM->Get all data
+        $data = Tag::paginate(10);
         //pass the data to the view
         return view('tag.index',['tags' => $data,"pageTitle" => "Tags"]);
-        
-    
-
     }
-   
-      
 
-    function create(){
-       $post = Tag::create([
-            "title"=>"CSS",
-            
-        ]);
-
-        return redirect("/tags");
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('tag.create',["pageTitle" => "Create New Tag"]);
     }
-     function testManyToMany(){
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+           $tag =Post::find($id);
+        return view('tag.show',['posts' => $tag,"pageTitle" => "View Tag"]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $tag =Post::find($id);
+        return view('tag.show',['posts' => $tag,"pageTitle" => "View Tag"]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+    // function testManyToMany(){
     //     $post1 = Post::find(1);
     //     $post3 = Post::find(3);
 
@@ -39,14 +79,10 @@ class TagController extends Controller{
     //         'post1'=>$post1->tags,
     //         'post3'=>$post3->tags
     //     ]));
-    $tag =Tag::find(1);
-    $tag->posts()->attach([3]);
-    return response()->json(([
-        'tag'=>$tag->title,
-        'post' => $tag->posts
-    ]));
-
-
-
-    }
+   // $tag =Tag::find(1);
+   // $tag->posts()->attach([3]);
+   // return response()->json(([
+        //'tag'=>$tag->title,
+        //'post' => $tag->posts
+    // ]));
 }
