@@ -8,11 +8,10 @@ use App\Http\Controllers\JobController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TagController;
-use Illuminate\Routing\Route as RoutingRoute;
 
-Route::get('/', [IndexController::class]);
-Route::get('/about', [AbouteController::class, ]);
-Route::get('/contact', [ContactController::class]);
+Route::get('/', IndexController::class);
+Route::get('/about', AbouteController::class, );
+Route::get('/contact', ContactController::class);
 
 
 

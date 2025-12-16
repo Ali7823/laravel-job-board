@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
+use App\Models\Post;
 use Illuminate\Http\Request;
+
+use function Pest\Laravel\post;
 
 class CommentController extends Controller
 {
@@ -12,9 +16,7 @@ class CommentController extends Controller
      */
     public function index()
     {
-        $comments=Comment::paginate(10);
-        return view ("Comment.index",["Comment"=>$comments,"pageTitle"=>"Comments"]);
-
+        return redirect('/blog');
     }
 
     /**
@@ -22,15 +24,21 @@ class CommentController extends Controller
      */
     public function create()
     {
-        return view('comment.create',["pageTitle"=>"Create New Comments"]);
+        return redirect('/blog');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CommentRequest $request)
     {
-        //
+        $post = Post::findOrFail($request->input('post_id'));
+        $comment = new Comment();
+        $comment->author = $request->input('author');
+        $comment->content = $request->input('content');
+        $comment->post_id = $request->input('post_id');
+        $comment->save();
+        return redirect("/blog/{$post->id}")->with("success", "comment added successfully!");
     }
 
     /**
@@ -38,17 +46,17 @@ class CommentController extends Controller
      */
     public function show(string $id)
     {
-       $comment = Comment::find(($id));
-       return view('comment.show',['comment'=>$comment,'pageTitle'=>'view comment']);
+        return redirect('/blog');
     }
+
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
     {
-         $comment = Comment::find(($id));
-       return view('comment.edit',['comment'=>$comment,'pageTitle'=>'Edit comment']);
+        $comment = Comment::find(($id));
+        return view('comment.edit', ['comment' => $comment, 'pageTitle' => 'Edit comment']);
     }
 
     /**

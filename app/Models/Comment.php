@@ -8,18 +8,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Comment extends Model
 {
-   
-     use HasFactory;
+
+    use HasFactory;
 
     use HasUuids;
     protected $primaryKey = 'id';
     protected $keyType = 'string';
     public $incrementing = false;
 
-    protected $table ="comment";
-    protected $fillable = ['author','content','post_id'];
+    protected $table = "comment";
+    protected $fillable = ['author', 'body', 'post_id'];
     protected $guarded = ['id'];
-    public function post(){
+    public function post()
+    {
         return $this->belongsTo(Post::class);
     }
 }
